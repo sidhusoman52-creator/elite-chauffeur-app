@@ -57,7 +57,7 @@ export default function Booking() {
         throw new Error("Please sign in before booking a ride.");
       }
 
-      const pickupDateTime = new Date().toISOString();
+      const p_pickup_datetime: new Date(Date.now() + 5 * 60 * 1000).toISOString(),
 
       const { error } = await supabase.rpc("create_passenger_booking", {
         p_pickup: pickup.trim(),
